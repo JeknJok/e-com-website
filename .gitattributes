@@ -1,0 +1,2 @@
+# Linux entrypoints must keep LF endings in Windows checkouts.
+*.sh text eol=lf

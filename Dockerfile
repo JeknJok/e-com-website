@@ -16,7 +16,8 @@ RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --prefer-dist --no-scri
 COPY docker/apache.conf /etc/apache2/conf-enabled/zz-mae.conf
 COPY docker/php.ini /usr/local/etc/php/conf.d/mae.ini
 COPY . /var/www/html/
-RUN mkdir -p /var/lib/mae /var/lock/mae-media \
+RUN sed -i 's/\r$//' /var/www/html/docker/entrypoint.sh \
+    && mkdir -p /var/lib/mae /var/lock/mae-media \
     && chown -R www-data:www-data /var/lib/mae /var/lock/mae-media /var/www/html/assets/uploads \
     && chmod 0700 /var/lib/mae /var/lock/mae-media \
     && chmod +x /var/www/html/docker/entrypoint.sh
